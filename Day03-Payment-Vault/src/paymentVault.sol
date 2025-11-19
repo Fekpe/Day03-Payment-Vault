@@ -11,13 +11,13 @@ pragma solidity ^0.8.30;
 contract PaymentVault {
 
     // Errors
-    /// @notice Thrown when deposit amount is zero
+    /// @notice Thrown when deposit amount is zero.
     error ZeroDeposit();
     /// @notice Thrown when withdrawal amount is zero
     error ZeroWithdrawal();
     /// @notice Thrown when withradawal amount exceeds balance
     error InsufficientBalance();
-    /// @notice Thrown when ETH transfer fails
+    /// @notice Thrown when ETH transfer fails.
     error TransferFailed();
     /// @notice Thrown when reentrant call is detected
     error ReentrancyDetected();
@@ -58,8 +58,8 @@ contract PaymentVault {
 
     // Constructor
     /**
-     * @notice Initializes the payment vault
-     * @dev Sets reentrancy lock to unlocked state
+     * @notice Initializes the payment vault.
+     * @dev Sets reentrancy lock to unlocked state.
      */
     constructor() {
         // Initialize reentrancy guard to unlocked state on deployment
@@ -68,8 +68,8 @@ contract PaymentVault {
 
     // Receive & Fallback Functions
     /**
-     * @notice Handles plain ETH transfers (no data)
-     * @dev Automatically deposits ETH to sender's balance
+     * @notice Handles plain ETH transfers (no data).
+     * @dev Automatically deposits ETH to sender's balance.
      */
     receive() external payable {
         if (msg.value == 0) {
@@ -80,8 +80,8 @@ contract PaymentVault {
     }
     
     /**
-     * @notice Handles ETH transfers with data
-     * @dev Reverts to prevent accidental sends with calldata
+     * @notice Handles ETH transfers with data.
+     * @dev Reverts to prevent accidental sends with calldata.
      */
     fallback() external payable {
         revert();
@@ -89,9 +89,9 @@ contract PaymentVault {
 
     // External Functions
     /**
-     * @notice Deposits ETH into the vault
-     * @dev Tracks balance in mapping, emits Deposited event
-     * @custom:security Uses checks-effects-interactions pattern
+     * @notice Deposits ETH into the vault.
+     * @dev Tracks balance in mapping, emits Deposited event.
+     * @custom:security Uses checks-effects-interactions pattern.
      */
     function deposit() external payable {
         if (msg.value == 0) {
